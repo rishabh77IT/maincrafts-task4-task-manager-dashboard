@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Task Manager Dashboard - Maincrafts Full Stack Web Development Internship Task 4">
+  <title>Task Manager Dashboard | Maincrafts Task 4</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div>
+          <strong>MAINCRAFTS</strong>
+          <span>Task Manager</span>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Dashboard navigation">
+        <a class="nav-item active" href="#dashboard">▦ <span>Dashboard</span></a>
+        <a class="nav-item" href="#tasks">✓ <span>My Tasks</span></a>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="note-icon">⚡</span>
+        <div>
+          <strong>Internship Task 4</strong>
+          <small>Frontend CRUD + LocalStorage</small>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">MAINCRAFTS • FULL STACK WEB DEVELOPMENT</p>
+          <h1>Task Manager Dashboard</h1>
+          <p class="subtitle">Organize your work with a simple, responsive CRUD dashboard.</p>
+        </div>
+        <button class="primary-btn" id="focusAddBtn" type="button">＋ Add Task</button>
+      </header>
+
+      <section class="stats-grid" aria-label="Task statistics">
+        <article class="stat-card">
+          <div class="stat-icon blue">▣</div>
+          <div><span>Total Tasks</span><strong id="totalCount">0</strong></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon green">✓</div>
+          <div><span>Completed</span><strong id="completedCount">0</strong></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon orange">◷</div>
+          <div><span>Pending</span><strong id="pendingCount">0</strong></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon purple">%</div>
+          <div><span>Progress</span><strong id="progressCount">0%</strong></div>
+        </article>
+      </section>
+
+      <section class="workspace" id="tasks">
+        <div class="panel add-panel" id="addPanel">
+          <div class="panel-heading">
+            <div>
+              <h2 id="formTitle">Add New Task</h2>
+              <p>Create a task and keep it saved in your browser.</p>
+            </div>
+            <span class="status-dot"></span>
+          </div>
+
+          <form id="taskForm">
+            <input type="hidden" id="editingId">
+            <label for="taskInput">Task name</label>
+            <input id="taskInput" type="text" maxlength="100" placeholder="e.g. Finish internship assignment" autocomplete="off" required>
+
+            <label for="taskDetails">Details <span>(optional)</span></label>
+            <textarea id="taskDetails" maxlength="240" rows="4" placeholder="Add a short note about this task..."></textarea>
+
+            <div class="form-actions">
+              <button class="primary-btn" type="submit" id="saveBtn">Add Task</button>
+              <button class="secondary-btn hidden" type="button" id="cancelEditBtn">Cancel Edit</button>
+            </div>
+          </form>
+
+          <div class="storage-tip">
+            <span>💾</span>
+            <p>Your tasks are stored locally using <strong>LocalStorage</strong> and stay available after refresh.</p>
+          </div>
+        </div>
+
+        <div class="panel task-panel">
+          <div class="panel-heading task-heading">
+            <div>
+              <h2>Your Tasks</h2>
+              <p id="taskSummary">0 tasks</p>
+            </div>
+            <button class="text-btn" id="clearCompletedBtn" type="button">Clear completed</button>
+          </div>
+
+          <div class="toolbar">
+            <div class="search-wrap">
+              <span>⌕</span>
+              <input id="searchBox" type="search" placeholder="Search tasks..." aria-label="Search tasks by name">
+            </div>
+            <select id="filterSelect" aria-label="Filter tasks">
+              <option value="all">All tasks</option>
+              <option value="pending">Pending only</option>
+              <option value="completed">Completed only</option>
+            </select>
+          </div>
+
+          <div id="taskList" class="task-list" aria-live="polite"></div>
+
+          <div id="emptyState" class="empty-state hidden">
+            <div class="empty-icon">✓</div>
+            <h3 id="emptyTitle">No tasks found</h3>
+            <p id="emptyText">Add your first task to get started.</p>
+            <button class="secondary-btn" id="emptyAddBtn" type="button">Create a task</button>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>Frontend-only Task Manager • HTML • CSS • JavaScript</span>
+        <span>CodeAlpha / Maincrafts Internship Task 4</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
